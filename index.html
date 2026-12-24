@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>기쁨의 축제 2026 — 여의도공원</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@500;700;800&family=Inter:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="preconnect" href="https://images.unsplash.com" />
+  <link rel="stylesheet" href="styles.css" />
+  <noscript><style>[data-aos],[data-aos="group"]>*{opacity:1!important;transform:none!important}</style></noscript>
+</head>
+<body>
+
+<!-- Nav -->
+<header class="navbar" id="navbar">
+  <a href="index.html" class="brand">
+    <span class="brand-mark">★</span>
+    <span>기쁨의 축제 <span class="brand-year">2026</span></span>
+  </a>
+  <nav class="nav-words" id="navWords">
+    <a href="#hero" class="nav-link active">홈</a>
+    <a href="lineup.html" class="nav-link">라인업</a>
+    <a href="food.html" class="nav-link">푸드존</a>
+    <a href="workshop.html" class="nav-link">워크숍</a>
+    <a href="clicks.html" class="nav-link">통계</a>
+    <a href="#footer" class="nav-link">오시는 길</a>
+    <a href="#" class="nav-link nav-cta">예매하기</a>
+  </nav>
+  <button class="hamburger" id="hamburger" aria-label="메뉴 열기" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
+</header>
+
+<!-- Hero -->
+<section class="hero" id="hero">
+  <div class="hero-bg"></div>
+  <!-- 사진: Unsplash -->
+  <div class="hero-photo">
+    <img src="https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&amp;fit=crop&amp;w=1600&amp;q=75" srcset="https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&amp;fit=crop&amp;w=800&amp;q=75 800w, https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&amp;fit=crop&amp;w=1600&amp;q=75 1600w, https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&amp;fit=crop&amp;w=2400&amp;q=75 2400w" sizes="100vw" fetchpriority="high" alt="" />
+  </div>
+  <div class="hero-beams" aria-hidden="true"><span></span><span></span><span></span></div>
+  <canvas class="hero-fireworks" id="fireworks" aria-hidden="true"></canvas>
+  <div class="hero-particles" id="particles"></div>
+
+  <!-- D-Day 마젠타 필 배지 -->
+  <div class="dday-badge" id="ddayStrip" aria-label="축제까지 남은 날짜">
+    <span>OPEN</span>
+    <b data-target="2026-09-15">D-3</b>
+  </div>
+
+  <div class="hero-content">
+    <span class="hero-badge">
+      <span class="dot"></span>
+      2026.09.15 — 09.20 · 여의도공원
+    </span>
+    <h1 class="hero-title">
+      밤이 오면
+      <span class="accent-line">도시가 무대</span>
+    </h1>
+    <p class="hero-sub">해가 지면 시작되는 여섯 날의 음악, 미식, 그리고 손으로 만드는 밤. 여의도공원 전체가 하나의 축제장이 됩니다.</p>
+    <div class="hero-actions">
+      <a href="#programs" class="btn btn-green">프로그램 보기</a>
+      <a href="#" class="btn btn-primary">예매하기</a>
+    </div>
+  </div>
+</section>
+
+<!-- Programs -->
+<section class="section" id="programs">
+  <div class="section-head" data-aos="fade-up">
+    <span class="section-tag">축제 프로그램</span>
+    <h2 class="section-title">세 구역이 한 공원에</h2>
+    <p class="section-desc">걸어서 10분 거리 안에 무대, 식당, 체험존이 모여 있습니다. 어디서 시작해도 좋습니다.</p>
+  </div>
+
+  <div class="cards-grid" data-aos="group">
+    <article class="feature-card">
+      <img class="feature-card-photo" src="https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&amp;fit=crop&amp;w=800&amp;h=480&amp;q=75" width="800" height="480" loading="lazy" alt="조명이 가득한 야외 공연 무대와 관객들" />
+      <div class="feature-card-icon">🎵</div>
+      <span class="feature-card-tag">A · 무대</span>
+      <h3 class="feature-card-title">메인 스테이지 라인업</h3>
+      <p class="feature-card-text">K-팝부터 인디, 락, EDM까지. 매일 밤 색이 바뀌는 무대에서 24팀이 오릅니다.</p>
+      <ul class="feature-card-list">
+        <li>09.15 오프닝 나이트</li>
+        <li>09.17 락 페스티벌 데이</li>
+        <li>09.20 그랜드 피날레</li>
+      </ul>
+      <a href="lineup.html" class="feature-card-link">타임테이블 보기 ▶</a>
+    </article>
+
+    <article class="feature-card gradient">
+      <img class="feature-card-photo" src="https://images.unsplash.com/photo-1569718212165-3a8278d5f624?auto=format&amp;fit=crop&amp;w=800&amp;h=480&amp;q=75" width="800" height="480" loading="lazy" alt="새우와 달걀을 올린 라멘" />
+      <div class="feature-card-icon">🍜</div>
+      <span class="feature-card-tag">B · 식당</span>
+      <h3 class="feature-card-title">글로벌 푸드존</h3>
+      <p class="feature-card-text">8개국 요리사가 모인 미식의 거리. 48개의 푸드트럭과 부스가 한 줄로 서 있습니다.</p>
+      <ul class="feature-card-list">
+        <li>태국 / 팟타이 전문점</li>
+        <li>이탈리아 / 수제 까르보나라</li>
+        <li>한국 / 전통 궁중 떡볶이</li>
+      </ul>
+      <a href="food.html" class="feature-card-link">부스 지도 보기 ▶</a>
+    </article>
+
+    <article class="feature-card">
+      <img class="feature-card-photo" src="https://images.unsplash.com/photo-1493106641515-6b5631de4bb9?auto=format&amp;fit=crop&amp;w=800&amp;h=480&amp;q=75" width="800" height="480" loading="lazy" alt="물레로 도자기를 빚는 손" />
+      <div class="feature-card-icon">🎨</div>
+      <span class="feature-card-tag">C · 체험</span>
+      <h3 class="feature-card-title">워크숍 &amp; 퍼레이드</h3>
+      <p class="feature-card-text">직접 만들고, 칠하고, 춤추는 시간. 정원이 있는 참여형 프로그램입니다.</p>
+      <ul class="feature-card-list">
+        <li>매일 14:00 도자기 만들기</li>
+        <li>매일 19:00 버스킹 합동 공연</li>
+        <li>매일 20:30 야간 빛 퍼레이드</li>
+      </ul>
+      <a href="workshop.html" class="feature-card-link">프로그램 신청 ▶</a>
+    </article>
+  </div>
+
+  <div class="stats-row" data-aos="fade-up" data-aos-delay="200">
+    <div class="stat-card">
+      <div class="stat-num">24</div>
+      <div class="stat-label">공연팀</div>
+    </div>
+    <div class="stat-card" style="background: var(--magenta);">
+      <div class="stat-num">48</div>
+      <div class="stat-label">푸드부스</div>
+    </div>
+    <div class="stat-card" style="background: var(--green); color: var(--ink-dark);">
+      <div class="stat-num" style="color: var(--ink-dark);">8</div>
+      <div class="stat-label" style="color: rgba(0,0,0,0.7);">체험 프로그램</div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA band -->
+<section class="cta-band" data-aos="zoom-in">
+  <h2 class="cta-band-title">지금 예매하고<br>밤을 시작하세요</h2>
+  <a href="#" class="btn btn-green">예매하기</a>
+</section>
+
+<!-- Footer -->
+<footer class="footer" id="footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <a href="index.html" class="brand">
+        <span class="brand-mark">★</span>
+        <span>기쁨의 축제 <span class="brand-year">2026</span></span>
+      </a>
+      <p>2026년 9월 15일 – 20일, 여의도공원. 음악·미식·체험의 밤. 모두를 위한 도시 축제.</p>
+    </div>
+    <div class="footer-col">
+      <h5>축제 정보</h5>
+      <a href="lineup.html">라인업</a>
+      <a href="food.html">푸드존</a>
+      <a href="workshop.html">워크숍</a>
+      <a href="#">예매 안내</a>
+    </div>
+    <div class="footer-col">
+      <h5>고객 지원</h5>
+      <a href="#">자주 묻는 질문</a>
+      <a href="#">분실물 센터</a>
+      <a href="#">접근성 안내</a>
+      <a href="#">문의하기</a>
+    </div>
+    <div class="footer-col">
+      <h5>함께하기</h5>
+      <a href="#">자원봉사 모집</a>
+      <a href="#">부스 참가 신청</a>
+      <a href="#">후원 문의</a>
+      <a href="#">보도자료</a>
+    </div>
+  </div>
+  <div class="footer-wordmark">기쁨의 축제</div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@tsparticles/slim@3/tsparticles.slim.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase-client.js"></script>
+<script src="common.js"></script>
+<script src="index.js"></script>
+<script src="card-tracker.js"></script>
+</body>
+</html>

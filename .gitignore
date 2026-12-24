@@ -1,0 +1,31 @@
+# OS / 에디터 임시 파일
+.DS_Store
+Thumbs.db
+desktop.ini
+~$*
+
+# IDE / 편집기
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Node (필요시 확장용)
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# 빌드 산출물
+dist/
+build/
+
+# 환경 / 시크릿 (공개 키는 클라이언트용이므로 커밋 가능, 서비스 역할 키는 제외)
+.env
+.env.local
+.env.*.local
+*.service-role
+
+# OneDrive 동기화 임시 파일
+*.tmp
+*~

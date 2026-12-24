@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>글로벌 푸드존 | 기쁨의 축제 2026</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@500;700;800&family=Inter:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="detail.css" />
+  <noscript><style>[data-aos],[data-aos="group"]>*{opacity:1!important;transform:none!important}</style></noscript>
+</head>
+<body>
+
+<header class="navbar scrolled">
+  <a href="index.html" class="brand">
+    <span class="brand-mark">★</span>
+    <span>기쁨의 축제 <span class="brand-year">2026</span></span>
+  </a>
+  <nav class="nav-words" id="navWords">
+    <a href="index.html" class="nav-link">홈</a>
+    <a href="lineup.html" class="nav-link">라인업</a>
+    <a href="food.html" class="nav-link active">푸드존</a>
+    <a href="workshop.html" class="nav-link">워크숍</a>
+    <a href="clicks.html" class="nav-link">통계</a>
+    <a href="#footer" class="nav-link">오시는 길</a>
+    <a href="#" class="nav-link nav-cta">예매하기</a>
+  </nav>
+  <button class="hamburger" id="hamburger" aria-label="메뉴 열기" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
+</header>
+
+  <!-- 페이지 헤더 -->
+  <section class="detail-hero">
+    <div class="detail-hero-bg"></div>
+    <div class="detail-hero-inner">
+      <a href="index.html" class="back-link">← 목록으로</a>
+      <span class="detail-tag">B · 식당</span>
+      <h1 class="detail-title">글로벌 <span class="accent-line">푸드존</span></h1>
+      <p class="detail-sub">8개국 요리사가 모인 미식의 거리. 지도를 보고 부스를 찾아 맛보러 오세요.</p>
+      <div class="detail-meta">
+        <span class="meta-chip"><span class="dot"></span>48개 푸드트럭 & 부스</span>
+        <span class="meta-chip"><span class="dot"></span>운영시간 11:00 — 23:00</span>
+        <span class="meta-chip"><span class="dot"></span>전 부스 QR결제 가능</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 부스 목록 -->
+  <section class="detail-section">
+    <div class="section-bar" data-aos="fade-up">
+      <div class="section-bar-left">
+        <h3>푸드 부스 둘러보기</h3>
+        <p>국가별로 필터해서 원하는 맛을 찾아보세요.</p>
+      </div>
+      <div class="filter-chips" data-aos="fade-left" data-aos-delay="120">
+        <button class="chip active" data-country="all">전체</button>
+        <button class="chip" data-country="thai">🇹🇭 태국</button>
+        <button class="chip" data-country="italy">🇮🇹 이탈리아</button>
+        <button class="chip" data-country="korea">🇰🇷 한국</button>
+        <button class="chip" data-country="japan">🇯🇵 일본</button>
+        <button class="chip" data-country="mexico">🇲🇽 멕시코</button>
+        <button class="chip" data-country="india">🇮🇳 인도</button>
+        <button class="chip" data-country="vietnam">🇻🇳 베트남</button>
+        <button class="chip" data-country="usa">🇺🇸 미국</button>
+      </div>
+    </div>
+
+    <div class="booth-grid" data-aos="group">
+      <!-- 태국 -->
+      <div class="booth-card" data-country="thai">
+        <div class="booth-head">
+          <div class="booth-flag">🍜</div>
+          <div><div class="booth-name">방콕 팟타이</div><div class="booth-country">THAILAND</div></div>
+        </div>
+        <ul class="booth-menu">
+          <li><span>새우 팟타이</span><span class="price">₩9,000</span></li>
+          <li><span>똠얌꿍</span><span class="price">₩11,000</span></li>
+          <li><span>망고빙수</span><span class="price">₩7,000</span></li>
+        </ul>
+        <div class="booth-foot"><span class="booth-no">부스 A-01</span><span class="booth-rating">★ 4.8</span></div>
+      </div>
+      <div class="booth-card" data-country="thai">
+        <div class="booth-head">
+          <div class="booth-flag">🥭</div>
+          <div><div class="booth-name">치앙마이 들</div><div class="booth-country">THAILAND</div></div>
+        </div>
+        <ul class="booth-menu">
+          <li><span>카오소이</span><span class="price">₩10,000</span></li>
+          <li><span>그린 커리</span><span class="price">₩12,000</span></li>
+          <li><span>망고스틴 주스</span><span class="price">₩6,000</span></li>
+        </ul>
+        <div class="booth-foot"><span class="booth-no">부스 A-02</span><span class="booth-rating">★ 4.6</span></div>
+      </div>
+
+      <!-- 이탈리아 -->
+      <div class="booth-card" data-country="italy">
+        <div class="booth-head">
+          <div class="booth-flag">🍕</div>
+          <div><div class="booth-name">로마 키친</div><div class="booth-country">ITALY</div></div>
+        </div>
+        <ul class="booth-menu">
+          <li><span>마르게리타 피자</span><span class="price">₩13,000</span></li>
+          <li><span>수제 까르보나라</span><span class="price">₩12,000</span></li>
+          <li><span>티라미수</span><span class="price">₩7,000</span></li>
+        </ul>
+        <div class="booth-foot"><span class="booth-no">부스 B-01</span><span class="booth-rating">★ 4.9</span></div>
+      </div>
+      <div class="booth-card" data-country="italy">
+        <div class="booth-head">
+          <div class="booth-flag">🧀</div>
+          <div><div class="booth-name">나폴리 오븐</div><div class="booth-country">ITALY</div></div>
+        </div>
+        <ul class="booth-menu">
+          <li><span>칼조네</span><span class="price">₩11,000</span></li>
+          <li><span>뽈뽈로 피자</span><span class="price">₩14,000</span></li>
+          <li><span>까나올리</span><span class="price">₩6,500</span></li>
+        </ul>
+        <div class="booth-foot"><span class="booth-no">부스 B-02</span><span class="booth-rating">★ 4.5</span></div>
+      </div>
+
+      <!-- 한국 -->
+      <div class="booth-card" data-country="korea">
+        <div class="booth-head">
+          <div class="booth-flag">🍚</div>
+          <div><div class="booth-name">궁중 부엌</div><div class="booth-country">KOREA</div></div>
+        </div>
+        <ul class="booth-menu">
+          <li><span>궁중 떡볶이</span><span class="price">₩8,000</span></li>
+          <li><span>전주 비빔밥</span><span class="price">₩10,000</span></li>
+          <li><span>궁중 잡채</span><span class="price">₩12,000</span></li>
+        </ul>
+        <div class="booth-foot"><span class="booth-no">부스 C-01</span><span class="booth-rating">★ 4.7</span></div>
+      </div>
+      <div class="booth-card" data-country="korea">
+        <div class="booth-head">
+          <div class="booth-flag">🍗</div>
+          <div><div class="booth-name">한양 치킨</div><div class="booth-country">KOREA</div></div>
+        </div>
+        <ul class="booth-menu">
+          <li><span>양념치킨</span><span class="price">₩16,000</span></li>
+          <li><span>닭강정</span><span class="price">₩9,000</span></li>
+          <li><span>치킨 큰김밥</span><span class="price">₩5,000</span></li>
+        </ul>
+        <div class="booth-foot"><span class="booth-no">부스 C-02</span><span class="booth-rating">★ 4.8</span></div>
+      </div>
+
+      <!-- 일본 -->
+      <div class="booth-card" data-country="japan">
+        <div class="booth-head">
+          <div class="booth-flag">🍱</div>
+          <div><div class="booth-name">도쿄 라멘</div><div class="booth-country">JAPAN</div></div>
+        </div>
+        <ul class="booth-menu">
+          <li><span>돈코츠 라멘</span><span class="price">₩11,000</span></li>
+          <li><span>오코노미야키</span><span class="price">₩12,000</span></li>
+          <li><span>타코야키</span><span class="price">₩7,000</span></li>
+        </ul>
+        <div class="booth-foot"><span class="booth-no">부스 D-01</span><span class="booth-rating">★ 4.6</span></div>
+      </div>
+      <div class="booth-card" data-country="japan">
+        <div class="booth-head">
+          <div class="booth-flag">🍣</div>
+          <div><div class="booth-name">오사카 스시</div><div class="booth-country">JAPAN</div></div>
+        </div>
+        <ul class="booth-menu">
+          <li><span>모듬 스시</span><span class="price">₩18,000</span></li>
+          <li><span>텐동</span><span class="price">₩13,000</span></li>
+          <li><span>미소 라멘</span><span class="price">₩10,000</span></li>
+        </ul>
+        <div class="booth-foot"><span class="booth-no">부스 D-02</span><span class="booth-rating">★ 4.7</span></div>
+      </div>
+
+      <!-- 멕시코 -->
+      <div class="booth-card" data-country="mexico">
+        <div class="booth-head">
+          <div class="booth-flag">🌮</div>
+          <div><div class="booth-name">멕시코시티 타코</div><div class="booth-country">MEXICO</div></div>
+        </div>
+        <ul class="booth-menu">
+          <li><span>비프 타코</span><span class="price">₩8,000</span></li>
+          <li><span>치킨 부리토</span><span class="price">₩11,000</span></li>
+          <li><span>과카몰리 & 나초</span><span class="price">₩7,000</span></li>
+        </ul>
+        <div class="booth-foot"><span class="booth-no">부스 E-01</span><span class="booth-rating">★ 4.5</span></div>
+      </div>
+
+      <!-- 인도 -->
+      <div class="booth-card" data-country="india">
+        <div class="booth-head">
+          <div class="booth-flag">🍛</div>
+          <div><div class="booth-name">뭄바이 커리</div><div class="booth-country">INDIA</div></div>
+        </div>
+        <ul class="booth-menu">
+          <li><span>버터 치킨 커리</span><span class="price">₩12,000</span></li>
+          <li><span>낸 & 사모사</span><span class="price">₩6,000</span></li>
+          <li><span>마살라 차이</span><span class="price">₩4,000</span></li>
+        </ul>
+        <div class="booth-foot"><span class="booth-no">부스 E-02</span><span class="booth-rating">★ 4.6</span></div>
+      </div>
+
+      <!-- 베트남 -->
+      <div class="booth-card" data-country="vietnam">
+        <div class="booth-head">
+          <div class="booth-flag">🍲</div>
+          <div><div class="booth-name">사이공 쌀국수</div><div class="booth-country">VIETNAM</div></div>
+        </div>
+        <ul class="booth-menu">
+          <li><span>소고기 쌀국수</span><span class="price">₩10,000</span></li>
+          <li><span>반 미 샌드위치</span><span class="price">₩8,000</span></li>
+          <li><span>베트남 커피</span><span class="price">₩5,000</span></li>
+        </ul>
+        <div class="booth-foot"><span class="booth-no">부스 F-01</span><span class="booth-rating">★ 4.7</span></div>
+      </div>
+
+      <!-- 미국 -->
+      <div class="booth-card" data-country="usa">
+        <div class="booth-head">
+          <div class="booth-flag">🍔</div>
+          <div><div class="booth-name">뉴욕 버거</div><div class="booth-country">USA</div></div>
+        </div>
+        <ul class="booth-menu">
+          <li><span>수제 더블 버거</span><span class="price">₩12,000</span></li>
+          <li><span>치즈 핫도그</span><span class="price">₩6,000</span></li>
+          <li><span>로드 아이스크림</span><span class="price">₩5,000</span></li>
+        </ul>
+        <div class="booth-foot"><span class="booth-no">부스 F-02</span><span class="booth-rating">★ 4.4</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 푸드존 지도 -->
+  <section class="detail-section" style="padding-top: 0;">
+    <div class="section-bar" data-aos="fade-up">
+      <div class="section-bar-left">
+        <h3>푸드존 위치</h3>
+        <p>여의도공원 북측 진입로 — 부스 A~F가 6개 동선으로 정렬되어 있습니다.</p>
+      </div>
+    </div>
+    <div class="map-wrap" data-aos="zoom-in">
+      <div class="map-overlay">
+        <h4>🍜 글로벌 푸드존</h4>
+        <p>서울 영등포구 여의동로 330<br>여의도공원 북측 광장</p>
+        <span class="map-pin">📍 37.5290, 126.9215</span>
+      </div>
+      <iframe
+        class="map-frame"
+        src="https://www.google.com/maps?q=37.5290,126.9215&z=16&output=embed"
+        allowfullscreen=""
+        loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade"
+        title="푸드존 위치 지도">
+      </iframe>
+    </div>
+  </section>
+
+  <!-- 푸터 -->
+  <footer class="footer" id="footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <a href="index.html" class="brand">
+          <span class="brand-mark">★</span>
+          <span>기쁨의 축제 <span class="brand-year">2026</span></span>
+        </a>
+        <p>2026년 9월 15일 – 20일, 여의도공원. 음악·미식·체험의 밤.</p>
+      </div>
+      <div class="footer-col">
+        <h5>축제 정보</h5>
+        <a href="lineup.html">라인업</a>
+        <a href="food.html">푸드존</a>
+        <a href="workshop.html">워크숍</a>
+        <a href="#">예매 안내</a>
+      </div>
+      <div class="footer-col">
+        <h5>고객 지원</h5>
+        <a href="#">자주 묻는 질문</a>
+        <a href="#">분실물 센터</a>
+        <a href="#">접근성 안내</a>
+        <a href="#">문의하기</a>
+      </div>
+      <div class="footer-col">
+        <h5>함께하기</h5>
+        <a href="#">자원봉사 모집</a>
+        <a href="#">부스 참가 신청</a>
+        <a href="#">후원 문의</a>
+        <a href="#">보도자료</a>
+      </div>
+    </div>
+    <div class="footer-wordmark">기쁨의 축제</div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase-client.js"></script>
+  <script src="common.js"></script>
+  <script src="detail.js"></script>
+  <script src="card-tracker.js"></script>
+</body>
+</html>

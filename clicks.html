@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>클릭 통계 | 기쁨의 축제 2026</title>
+  <link rel="stylesheet" href="styles.css" />
+  <noscript><style>[data-aos],[data-aos="group"]>*{opacity:1!important;transform:none!important}</style></noscript>
+  <style>
+    /* ===== 클릭 통계 페이지 전용 (styles.css 토큰 사용) ===== */
+    body { padding-top: 80px; } /* 고정 navbar 공간 */
+
+    .stats-overview {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: var(--s-sm);
+      margin-bottom: var(--s-xxl);
+    }
+    .overview-card {
+      background: var(--surface-indigo);
+      border-radius: var(--r-lg);
+      padding: var(--s-md) var(--s-sm);
+      text-align: center;
+      border: 1px solid var(--hairline);
+    }
+    .overview-card.total { background: var(--magenta); border-color: transparent; }
+    .overview-num {
+      font-family: var(--display);
+      font-size: clamp(28px, 4vw, 42px);
+      font-weight: 800;
+      line-height: 1;
+      color: var(--ink);
+    }
+    .overview-label {
+      margin-top: var(--s-xxs);
+      font-family: var(--display);
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+    }
+    .overview-card.total .overview-label { color: rgba(255,255,255,0.9); }
+
+    .stats-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--s-md);
+      flex-wrap: wrap;
+      margin-bottom: var(--s-md);
+    }
+    .stats-refresh {
+      background: var(--surface-indigo);
+      color: var(--ink);
+      border: 1px solid var(--hairline);
+      font-family: var(--display);
+      font-size: 14px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: var(--s-xs) var(--s-md);
+      border-radius: var(--r-sm);
+      cursor: pointer;
+      transition: background 0.2s var(--ease), transform 0.2s var(--ease);
+    }
+    .stats-refresh:hover { background: var(--primary); border-color: transparent; transform: translateY(-2px); }
+
+    .stats-table-wrap {
+      background: var(--surface-indigo);
+      border-radius: var(--r-lg);
+      overflow: hidden;
+      border: 1px solid var(--hairline);
+    }
+    .stats-table { width: 100%; border-collapse: collapse; }
+    .stats-table thead th {
+      font-family: var(--display);
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+      text-align: left;
+      padding: var(--s-sm) var(--s-md);
+      background: var(--canvas);
+      border-bottom: 1px solid var(--hairline);
+    }
+    .stats-table thead th.num { text-align: right; }
+    .stats-table tbody td {
+      padding: var(--s-sm) var(--s-md);
+      border-bottom: 1px solid var(--hairline);
+      font-size: 15px;
+      color: var(--ink);
+      vertical-align: middle;
+    }
+    .stats-table tbody tr:last-child td { border-bottom: none; }
+    .stats-table tbody tr:hover { background: rgba(88,101,242,0.08); }
+    .stats-table .rank {
+      font-family: var(--display);
+      font-weight: 800;
+      color: var(--magenta);
+      width: 50px;
+    }
+    .stats-table .rank.top { font-size: 18px; }
+    .stats-table .card-name { font-weight: 600; }
+    .type-tag {
+      display: inline-block;
+      font-family: var(--display);
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 2px 8px;
+      border-radius: var(--r-pill);
+    }
+    .type-tag.zone     { background: var(--primary); color: var(--on-primary); }
+    .type-tag.artist   { background: var(--magenta); color: var(--ink); }
+    .type-tag.booth    { background: var(--green); color: var(--ink-dark); }
+    .type-tag.workshop { background: #7b3ff2; color: var(--ink); }
+    .stats-table .count {
+      font-family: var(--display);
+      font-weight: 800;
+      font-size: 18px;
+      color: var(--ink);
+      text-align: right;
+      width: 90px;
+    }
+    .stats-table .share-cell { width: 160px; }
+    .share-bar {
+      height: 8px;
+      background: var(--canvas);
+      border-radius: var(--r-full);
+      overflow: hidden;
+      margin-top: 4px;
+    }
+    .share-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--primary), var(--magenta));
+      border-radius: var(--r-full);
+      transition: width 0.6s var(--ease);
+    }
+    .share-pct { font-size: 12px; color: var(--muted); font-weight: 600; }
+
+    .stats-empty {
+      padding: var(--s-xxl);
+      text-align: center;
+      color: var(--muted);
+      font-size: 16px;
+    }
+    .stats-meta {
+      font-size: 13px;
+      color: var(--muted);
+      margin-top: var(--s-md);
+      display: flex;
+      gap: var(--s-md);
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .stats-meta .live-dot { width: 8px; height: 8px; border-radius: var(--r-full); background: var(--green); display: inline-block; margin-right: 6px; box-shadow: 0 0 8px var(--green); }
+
+    @media (max-width: 720px) {
+      .stats-overview { grid-template-columns: repeat(2, 1fr); }
+      .overview-card.total { grid-column: 1 / -1; }
+      .stats-table .share-cell { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 네비게이션 (styles.css 기반) -->
+  <nav class="navbar">
+    <a href="index.html" class="brand">
+      <span class="brand-mark">★</span>
+      기쁨의 축제 <span class="brand-year">2026</span>
+    </a>
+    <div class="nav-words" id="navWords">
+      <a href="index.html" class="nav-link">홈</a>
+      <a href="lineup.html" class="nav-link">라인업</a>
+      <a href="food.html" class="nav-link">푸드존</a>
+      <a href="workshop.html" class="nav-link">워크숍</a>
+      <a href="clicks.html" class="nav-link active">통계</a>
+    </div>
+    <a href="index.html" class="nav-cta">홈으로</a>
+    <button class="hamburger" id="hamburger" aria-label="메뉴 열기" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <!-- 통계 섹션 -->
+  <section class="section">
+    <div class="section-head" data-aos="fade-up">
+      <span class="section-tag">데이터 조회</span>
+      <h2 class="section-title">카드 <span style="background:linear-gradient(135deg,var(--magenta),var(--primary));-webkit-background-clip:text;background-clip:text;color:transparent">클릭 통계</span></h2>
+      <p class="section-desc">사용자가 클릭한 카드(zone · artist · booth · workshop)별 누적 횟수를 실시간으로 보여줍니다. 데이터는 Supabase에서 직접 조회합니다.</p>
+    </div>
+
+    <!-- Overview 카드: 총합 + 유형별 합계 -->
+    <div class="stats-overview" data-aos="fade-up" data-aos-delay="120">
+      <div class="overview-card total">
+        <div class="overview-num" id="ovTotal">0</div>
+        <div class="overview-label">총 클릭</div>
+      </div>
+      <div class="overview-card">
+        <div class="overview-num" id="ovZone">0</div>
+        <div class="overview-label">Zone</div>
+      </div>
+      <div class="overview-card">
+        <div class="overview-num" id="ovArtist">0</div>
+        <div class="overview-label">Artist</div>
+      </div>
+      <div class="overview-card">
+        <div class="overview-num" id="ovBooth">0</div>
+        <div class="overview-label">Booth</div>
+      </div>
+      <div class="overview-card">
+        <div class="overview-num" id="ovWorkshop">0</div>
+        <div class="overview-label">Workshop</div>
+      </div>
+    </div>
+
+    <!-- 툴바: 순위 제목 + 새로고침 -->
+    <div class="stats-toolbar" data-aos="fade-up">
+      <div>
+        <h3 style="font-family:var(--display);font-size:24px;font-weight:700;text-transform:uppercase;color:var(--ink)">카드별 순위</h3>
+        <p style="font-size:15px;color:var(--muted)">클릭 수가 많은 순으로 정렬됩니다.</p>
+      </div>
+      <button class="stats-refresh" id="refreshBtn">↻ 새로고침</button>
+    </div>
+
+    <!-- 필터 칩 -->
+    <div class="filter-chips" id="filterChips" style="margin-bottom:var(--s-md)" data-aos="fade-up">
+      <button class="chip active" data-type="all">전체</button>
+      <button class="chip" data-type="zone">구역</button>
+      <button class="chip" data-type="artist">아티스트</button>
+      <button class="chip" data-type="booth">부스</button>
+      <button class="chip" data-type="workshop">체험</button>
+    </div>
+
+    <!-- 순위 테이블 -->
+    <div class="stats-table-wrap" data-aos="fade-up" data-aos-delay="120">
+      <table class="stats-table">
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>카드명</th>
+            <th>유형</th>
+            <th class="num">클릭 수</th>
+            <th class="share-cell">점유율</th>
+          </tr>
+        </thead>
+        <tbody id="statsBody">
+          <tr><td colspan="5" class="stats-empty">불러오는 중…</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="stats-meta">
+      <span><span class="live-dot"></span>마지막 조회: <span id="lastFetch">—</span></span>
+      <span id="rowCount">0개 카드</span>
+    </div>
+  </section>
+
+  <!-- 푸터 (styles.css 기반) -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <a href="index.html" class="brand">
+          <span class="brand-mark">★</span>
+          기쁨의 축제 <span class="brand-year">2026</span>
+        </a>
+        <p>2026년 9월 15일 – 20일, 여의도공원. 음악·미식·체험의 밤. 모두를 위한 도시 축제.</p>
+      </div>
+      <div class="footer-col">
+        <h5>축제 정보</h5>
+        <a href="lineup.html">라인업</a>
+        <a href="food.html">푸드존</a>
+        <a href="workshop.html">워크숍</a>
+        <a href="clicks.html">클릭 통계</a>
+      </div>
+      <div class="footer-col">
+        <h5>고객 지원</h5>
+        <a href="#">자주 묻는 질문</a>
+        <a href="#">분실물 센터</a>
+        <a href="#">접근성 안내</a>
+        <a href="#">문의하기</a>
+      </div>
+      <div class="footer-col">
+        <h5>함께하기</h5>
+        <a href="#">자원봉사 모집</a>
+        <a href="#">부스 참가 신청</a>
+        <a href="#">후원 문의</a>
+        <a href="#">보도자료</a>
+      </div>
+    </div>
+    <div class="footer-wordmark">기쁨의 축제 2026</div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase-client.js"></script>
+  <script src="common.js"></script>
+  <script src="clicks.js"></script>
+</body>
+</html>
