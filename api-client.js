@@ -4,8 +4,27 @@
 (function () {
   if (window.api) return;
 
-  // API 기본 URL: 같은 오리진 사용(빈 문자열). 배포 시 자동으로 같은 서버를 가리킴.
-  const BASE = window.API_BASE_URL || "";
+  // API 기본 URL: 환경 자동 감지
+  // - 같은 오리진(Render 등 백엔드가 정적 서빙)에서는 빈 문자열 → 동일 호스트 호출
+  // - GitHub Pages 등 다른 호스트에서는 명시적으로 지정된 백엔드 URL 사용
+  // - window.API_BASE_URL 로 덮어쓰기 가능
+  function detectBase() {
+    if (window.API_BASE_URL != null) return window.API_BASE_URL;
+    const host = location.hostname;
+    // GitHub Pages 호스트: *.github.io — 백엔드는 Render로
+    if (host === "github.io" || host.endsWith(".github.io")) {
+      return "https://joy-festival-2026-niy1.onrender.com";
+    }
+    // 로컬 개발: 서버가 3000번, 프론트가 다른 호스트일 수 있음
+    if (host === "localhost" || host === "127.0.0.1") {
+      // 같은 서버에서 서빙 중이면 빈 문자열, 분리 실행이면 명시
+      if (location.port === "3000") return "";
+      return "http://localhost:3000";
+    }
+    // 기본: 동일 오리진
+    return "";
+  }
+  const BASE = detectBase();
 
   async function request(path, options = {}) {
     const opts = {
