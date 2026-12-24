@@ -23,12 +23,17 @@ router.post('/', async (req, res) => {
   }
 
   // 프로그램명으로 workshop_id 조회
-  const { data: ws } = await sb.from('workshops')
+  const { data: ws, error: wsErr } = await sb.from('workshops')
     .select('id, name, is_full')
     .eq('name', program)
     .maybeSingle();
 
+  if (wsErr) {
+    console.error('[workshop] lookup error', wsErr.message, '| program=', JSON.stringify(program));
+    return res.status(500).json({ error: '프로그램 조회 중 오류가 발생했습니다.' });
+  }
   if (!ws) {
+    console.warn('[workshop] not found. program=', JSON.stringify(program));
     return res.status(404).json({ error: '해당 프로그램을 찾을 수 없습니다.' });
   }
   if (ws.is_full) {
