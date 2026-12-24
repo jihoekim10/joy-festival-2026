@@ -35,6 +35,9 @@ app.use(helmet({
   crossOriginResourcePolicy: { policy: 'cross-origin' },
 }));
 app.use(cors());
+// Render는 리버스 프록시를 거치므로 X-Forwarded-* 헤더를 신뢰
+// (express-rate-limit이 클라이언트 IP를 정확히 식별하도록)
+app.set('trust proxy', 1);
 app.use(express.json({ limit: '32kb' }));
 app.use(express.urlencoded({ extended: false, limit: '32kb' }));
 app.use(morgan(process.env.NODE_ENV === 'production' ? 'tiny' : 'dev'));
