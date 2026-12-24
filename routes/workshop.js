@@ -29,11 +29,10 @@ router.post('/', async (req, res) => {
     .maybeSingle();
 
   if (wsErr) {
-    console.error('[workshop] lookup error', wsErr.message, '| program=', JSON.stringify(program));
+    console.error('[workshop] lookup error', wsErr.message);
     return res.status(500).json({ error: '프로그램 조회 중 오류가 발생했습니다.' });
   }
   if (!ws) {
-    console.warn('[workshop] not found. program=', JSON.stringify(program));
     return res.status(404).json({ error: '해당 프로그램을 찾을 수 없습니다.' });
   }
   if (ws.is_full) {
