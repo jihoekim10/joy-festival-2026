@@ -9,6 +9,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@500;700;800&family=Inter:wght@400;500;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
   <link rel="stylesheet" href="detail.css" />
+  <link rel="stylesheet" href="ui.css" />
   <noscript><style>[data-aos],[data-aos="group"]>*{opacity:1!important;transform:none!important}</style></noscript>
 </head>
 <body>
@@ -25,7 +26,7 @@
     <a href="workshop.html" class="nav-link">워크숍</a>
     <a href="clicks.html" class="nav-link">통계</a>
     <a href="#footer" class="nav-link">오시는 길</a>
-    <a href="#" class="nav-link nav-cta">예매하기</a>
+    <button type="button" class="nav-link nav-cta" data-app="reserve">예매하기</button>
   </nav>
   <button class="hamburger" id="hamburger" aria-label="메뉴 열기" aria-expanded="false">
     <span></span><span></span><span></span>
@@ -271,21 +272,21 @@
         <a href="lineup.html">라인업</a>
         <a href="food.html">푸드존</a>
         <a href="workshop.html">워크숍</a>
-        <a href="#">예매 안내</a>
+        <a href="#" data-app="reserve">예매 안내</a>
       </div>
       <div class="footer-col">
         <h5>고객 지원</h5>
-        <a href="#">자주 묻는 질문</a>
-        <a href="#">분실물 센터</a>
-        <a href="#">접근성 안내</a>
-        <a href="#">문의하기</a>
+        <a href="#" data-app="inquiry:faq">자주 묻는 질문</a>
+        <a href="#" data-app="inquiry:lost">분실물 센터</a>
+        <a href="#" data-app="inquiry:accessibility">접근성 안내</a>
+        <a href="#" data-app="inquiry">문의하기</a>
       </div>
       <div class="footer-col">
         <h5>함께하기</h5>
-        <a href="#">자원봉사 모집</a>
-        <a href="#">부스 참가 신청</a>
-        <a href="#">후원 문의</a>
-        <a href="#">보도자료</a>
+        <a href="#" data-app="volunteer">자원봉사 모집</a>
+        <a href="#" data-app="booth">부스 참가 신청</a>
+        <a href="#" data-app="sponsorship">후원 문의</a>
+        <a href="#" data-app="inquiry:press">보도자료</a>
       </div>
     </div>
     <div class="footer-wordmark">기쁨의 축제</div>
@@ -293,8 +294,11 @@
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="supabase-client.js"></script>
+  <script src="api-client.js"></script>
+  <script src="ui.js"></script>
   <script src="common.js"></script>
   <script src="detail.js"></script>
+  <script src="app.js"></script>
   <script src="card-tracker.js"></script>
 </body>
 </html>

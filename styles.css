@@ -150,6 +150,16 @@ ul { list-style: none; }
   font-weight: 500;
 }
 .nav-cta:hover { background: #4752e0; transform: translateY(-1px); }
+/* button.nav-cta 리셋 (a 대신 button 사용 시) */
+button.nav-cta {
+  border: none;
+  font-family: var(--display);
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.4;
+  cursor: pointer;
+  transition: background 0.2s var(--ease), transform 0.2s var(--ease);
+}
 
 .hamburger {
   display: none;

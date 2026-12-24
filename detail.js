@@ -56,20 +56,41 @@ applyButtons.forEach((btn) => {
   });
 });
 
-// 신청 폼 제출
+// 신청 폼 제출 (백엔드 API /api/workshop-applications 사용)
 const applyForm = document.getElementById("applyForm");
 const successBox = document.getElementById("formSuccess");
 if (applyForm) {
-  applyForm.addEventListener("submit", (e) => {
+  applyForm.addEventListener("submit", async (e) => {
     e.preventDefault();
-    if (successBox) {
-      successBox.classList.add("show");
-      successBox.scrollIntoView({ behavior: "smooth", block: "center" });
+    const fd = new FormData(applyForm);
+    const payload = {
+      name: fd.get("wsName"),
+      phone: fd.get("wsPhone"),
+      date: fd.get("wsDate"),
+      program: fd.get("wsProgram"),
+      message: fd.get("wsMsg"),
+    };
+    const submitBtn = applyForm.querySelector(".form-submit");
+    if (submitBtn) {
+      submitBtn.disabled = true;
+      const orig = submitBtn.textContent;
+      submitBtn.textContent = "처리 중…";
+      try {
+        await window.api.applyWorkshop(payload);
+        if (successBox) {
+          successBox.classList.add("show");
+          successBox.scrollIntoView({ behavior: "smooth", block: "center" });
+        }
+        applyForm.reset();
+        setTimeout(() => { if (successBox) successBox.classList.remove("show"); }, 5000);
+        if (window.ui) window.ui.toast("신청이 완료되었습니다!", "success");
+      } catch (err) {
+        if (window.ui) window.ui.toast(err.message || "신청 처리에 실패했습니다.", "error");
+        else alert(err.message || "신청 처리에 실패했습니다.");
+      } finally {
+        if (submitBtn) { submitBtn.disabled = false; submitBtn.textContent = orig; }
+      }
     }
-    applyForm.reset();
-    setTimeout(() => {
-      if (successBox) successBox.classList.remove("show");
-    }, 5000);
   });
 }
 

@@ -1,14 +1,9 @@
 // ===== 클릭 통계 페이지 전용 스크립트 =====
-// Supabase의 get_card_click_counts RPC로 카드별 클릭 수를 조회해 화면에 렌더링합니다.
-// 의존: supabase-client.js (window.sb)
+// 백엔드 /api/clicks/stats 로 카드별 클릭 수를 조회해 화면에 렌더링합니다.
+// 백엔드 실패 시 기존 Supabase RPC(get_card_click_counts)로 폴백합니다.
+// 의존: api-client.js (window.api), supabase-client.js (window.sb, 폴백용)
 
 (function () {
-  if (!window.sb) {
-    console.warn("[clicks] Supabase 클라이언트가 없습니다.");
-    return;
-  }
-  const sb = window.sb;
-
   // 유형 표시 라벨/클래스
   const TYPE_META = {
     zone:     { label: "구역",      cls: "zone" },
@@ -17,14 +12,11 @@
     workshop: { label: "체험",      cls: "workshop" },
   };
 
-  // 현재 로드된 전체 데이터 (필터링에 재사용)
   let allRows = [];
   let activeFilter = "all";
 
-  // 숫자 포맷 (3자리 콤마)
   const fmt = (n) => Number(n || 0).toLocaleString();
 
-  // overview 카드 채우기: 총합 + 유형별 합계
   function renderOverview(rows) {
     const totals = { zone: 0, artist: 0, booth: 0, workshop: 0 };
     let grand = 0;
@@ -42,21 +34,18 @@
     return { grand, totals };
   }
 
-  // 순위 테이블 렌더링 (필터 적용, 클릭수 내림차순)
   function renderTable(rows, grandTotal) {
     const tbody = document.getElementById("statsBody");
     const filtered = (activeFilter === "all")
       ? rows.slice()
       : rows.filter((r) => r.card_type === activeFilter);
 
-    // 클릭수 내림차순, 동점이면 카드명 오름차순
     filtered.sort((a, b) => {
       const d = Number(b.click_count) - Number(a.click_count);
       if (d !== 0) return d;
       return String(a.card_name).localeCompare(String(b.card_name), "ko");
     });
 
-    // 표시용 전체 합계: 필터가 all이면 전체 grand, 아니면 필터 합계
     const base = (activeFilter === "all") ? grandTotal : filtered.reduce((s, r) => s + Number(r.click_count), 0);
 
     if (!filtered.length) {
@@ -93,22 +82,38 @@
     })[c]);
   }
 
-  // 데이터 로드
+  // 데이터 로드: 백엔드 API 우선, 실패 시 Supabase RPC 폴백
+  async function fetchRows() {
+    // 1) 백엔드 API
+    if (window.api && window.api.getClickStats) {
+      try {
+        const res = await window.api.getClickStats("all");
+        return res.rows || [];
+      } catch (err) {
+        console.warn("[clicks] 백엔드 조회 실패, 폴백 시도:", err.message);
+      }
+    }
+    // 2) Supabase RPC 폴백
+    if (window.sb) {
+      const { data, error } = await window.sb.rpc("get_card_click_counts", { p_card_type: null });
+      if (error) throw error;
+      return (data || []).filter((r) => Number(r.click_count) > 0);
+    }
+    throw new Error("조회 수단이 없습니다.");
+  }
+
   async function loadStats() {
     const tbody = document.getElementById("statsBody");
     tbody.innerHTML = `<tr><td colspan="5" class="stats-empty">불러오는 중…</td></tr>`;
 
-    const { data, error } = await sb.rpc("get_card_click_counts", { p_card_type: null });
-
-    if (error) {
-      tbody.innerHTML = `<tr><td colspan="5" class="stats-empty">조회 실패: ${escapeHtml(error.message || "오류")}</td></tr>`;
-      console.warn("[clicks] 조회 실패", error);
+    try {
+      allRows = await fetchRows();
+    } catch (err) {
+      tbody.innerHTML = `<tr><td colspan="5" class="stats-empty">조회 실패: ${escapeHtml(err.message || "오류")}</td></tr>`;
+      console.warn("[clicks] 조회 실패", err);
       return;
     }
 
-    allRows = Array.isArray(data) ? data : [];
-
-    // 클릭수 0인 행 제외 (카운트 0은 표시 의미 없음)
     allRows = allRows.filter((r) => Number(r.click_count) > 0);
 
     const { grand } = renderOverview(allRows);

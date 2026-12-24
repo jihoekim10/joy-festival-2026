@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>클릭 통계 | 기쁨의 축제 2026</title>
   <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="ui.css" />
   <noscript><style>[data-aos],[data-aos="group"]>*{opacity:1!important;transform:none!important}</style></noscript>
   <style>
     /* ===== 클릭 통계 페이지 전용 (styles.css 토큰 사용) ===== */
@@ -275,21 +276,21 @@
         <a href="lineup.html">라인업</a>
         <a href="food.html">푸드존</a>
         <a href="workshop.html">워크숍</a>
-        <a href="clicks.html">클릭 통계</a>
+        <a href="#" data-app="reserve">예매 안내</a>
       </div>
       <div class="footer-col">
         <h5>고객 지원</h5>
-        <a href="#">자주 묻는 질문</a>
-        <a href="#">분실물 센터</a>
-        <a href="#">접근성 안내</a>
-        <a href="#">문의하기</a>
+        <a href="#" data-app="inquiry:faq">자주 묻는 질문</a>
+        <a href="#" data-app="inquiry:lost">분실물 센터</a>
+        <a href="#" data-app="inquiry:accessibility">접근성 안내</a>
+        <a href="#" data-app="inquiry">문의하기</a>
       </div>
       <div class="footer-col">
         <h5>함께하기</h5>
-        <a href="#">자원봉사 모집</a>
-        <a href="#">부스 참가 신청</a>
-        <a href="#">후원 문의</a>
-        <a href="#">보도자료</a>
+        <a href="#" data-app="volunteer">자원봉사 모집</a>
+        <a href="#" data-app="booth">부스 참가 신청</a>
+        <a href="#" data-app="sponsorship">후원 문의</a>
+        <a href="#" data-app="inquiry:press">보도자료</a>
       </div>
     </div>
     <div class="footer-wordmark">기쁨의 축제 2026</div>
@@ -297,7 +298,10 @@
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="supabase-client.js"></script>
+  <script src="api-client.js"></script>
+  <script src="ui.js"></script>
   <script src="common.js"></script>
   <script src="clicks.js"></script>
+  <script src="app.js"></script>
 </body>
 </html>
